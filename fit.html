@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>179cm/142斤 - 智能训练计划</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #818cf8;
+      --primary-deep: #6366f1;
+      --primary-hover: #a5b4fc;
+      --primary-glow: rgba(129, 140, 248, 0.2);
+      --primary-soft: rgba(129, 140, 248, 0.07);
+      --bg-base: #09090b;
+      --bg-elevated: rgba(255, 255, 255, 0.035);
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.07);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.12);
+      --border-active: rgba(129, 140, 248, 0.3);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #52525b;
+      --danger: #fb7185;
+      --danger-glow: rgba(251, 113, 133, 0.2);
+      --danger-soft: rgba(251, 113, 133, 0.07);
+      --accent: #c4b5fd;
+      --accent-glow: rgba(196, 181, 253, 0.15);
+      --success: #6ee7b7;
+      --success-glow: rgba(110, 231, 183, 0.2);
+      --success-soft: rgba(110, 231, 183, 0.07);
+      --amber: #fcd34d;
+      --amber-soft: rgba(252, 211, 77, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
+      --shadow-glow: 0 0 60px -12px;
+      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(129, 140, 248, 0.3);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 28px;
+      display: block;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient light blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: -10%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: ambientDrift1 25s ease-in-out infinite;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -20%;
+      right: -15%;
+      width: 55%;
+      height: 55%;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: ambientDrift2 30s ease-in-out infinite;
+    }
+
+    /* Noise texture overlay */
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 128px 128px;
+    }
+
+    .app-layout {
+      display: flex;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* === Sidebar === */
+    .sidebar {
+      width: 290px;
+      flex-shrink: 0;
+      background: linear-gradient(168deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px) saturate(1.2);
+      position: sticky;
+      top: 28px;
+      max-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      border-radius: 1px;
+    }
+
+    .sidebar-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .sidebar-divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+      margin: 20px 0;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .weight-input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .weight-input {
+      flex-grow: 1;
+      width: 100%;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: all var(--transition-normal);
+    }
+
+    .weight-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .weight-input:focus {
+      border-color: var(--primary-deep);
+      box-shadow: 0 0 0 3px var(--primary-glow), inset 0 0 12px -4px var(--primary-glow);
+    }
+
+    .btn-weight {
+      background: linear-gradient(135deg, var(--primary-deep), #7c3aed);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-weight::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.12) 50%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .btn-weight:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-weight:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .btn-weight:active {
+      transform: scale(0.96);
+    }
+
+    .weight-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+      flex-shrink: 0;
+    }
+
+    .checkin-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 380px;
+      flex-grow: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .sidebar-list-item {
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid transparent;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      transition: all var(--transition-normal);
+    }
+
+    .sidebar-list-item:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .sidebar-list-item-col {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .weight-date {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .weight-val-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weight-diff {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .diff-up {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .diff-down {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .diff-flat {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+    }
+
+    .btn-del-weight {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 6px;
+      opacity: 0;
+      transition: all var(--transition-fast);
+      border-radius: 6px;
+    }
+
+    .sidebar-list-item:hover .btn-del-weight {
+      opacity: 0.5;
+    }
+
+    .btn-del-weight:hover {
+      opacity: 1 !important;
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* === Main Content === */
+    .main-content {
+      flex-grow: 1;
+      width: 100%;
+      max-width: 580px;
+      padding-bottom: 120px;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 16px;
+      }
+
+      .app-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sidebar {
+        width: 100%;
+        max-width: 580px;
+        position: static;
+        max-height: none;
+        padding: 20px 16px;
+      }
+    }
+
+    /* === Header === */
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 50%, var(--accent) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 8s ease-in-out infinite;
+    }
+
+    .profile-badge {
+      background: rgba(129, 140, 248, 0.06);
+      color: var(--accent);
+      padding: 6px 20px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      display: inline-block;
+      border: 1px solid rgba(129, 140, 248, 0.12);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+    }
+
+    /* === Week Navigation Tabs === */
+    .nav-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 24px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition-normal);
+      flex-shrink: 0;
+      flex: 1;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.82rem;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-deep), #7c3aed);
+      color: #fff;
+      box-shadow: 0 2px 12px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* === Exercise Cards === */
+    .workout-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exercise-card {
+      background: linear-gradient(168deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--primary-deep);
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--primary-deep), transparent 60%);
+      opacity: 0.4;
+    }
+
+    .exercise-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(129, 140, 248, 0.04), transparent 50%);
+      pointer-events: none;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      border-left-color: var(--primary);
+      box-shadow: var(--shadow-lg), 0 0 40px -8px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .exercise-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .sets-reps {
+      background: rgba(129, 140, 248, 0.08);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      border: 1px solid rgba(129, 140, 248, 0.1);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-links {
+      display: flex;
+      gap: 4px;
+    }
+
+    .demo-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: all var(--transition-normal);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .demo-link.bilibili:hover {
+      background: #fb7299;
+      color: #fff;
+      border-color: #fb7299;
+      box-shadow: 0 2px 12px rgba(251, 114, 153, 0.3);
+    }
+
+    .demo-link.douyin:hover {
+      background: var(--text-primary);
+      color: var(--bg-base);
+      border-color: var(--text-primary);
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    .note-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      gap: 12px;
+    }
+
+    .note-text {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex-grow: 1;
+      padding-right: 10px;
+    }
+
+    /* === Set Tracker === */
+    .set-tracker-inline {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      flex-shrink: 0;
+    }
+
+    .set-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 38px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      transition: color var(--transition-normal);
+    }
+
+    .set-count.done {
+      color: var(--success);
+      text-shadow: 0 0 12px var(--success-glow);
+    }
+
+    .btn-add-set,
+    .btn-sub-set {
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      line-height: 1;
+      font-family: inherit;
+    }
+
+    .btn-add-set {
+      background: linear-gradient(135deg, var(--primary-deep), #7c3aed);
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .btn-add-set:hover {
+      box-shadow: 0 2px 12px var(--primary-glow);
+      transform: scale(1.05);
+    }
+
+    .btn-add-set:active {
+      transform: scale(0.9);
+    }
+
+    .btn-add-set:disabled {
+      background: var(--success);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-sub-set {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-sub-set:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .btn-sub-set:active {
+      transform: scale(0.9);
+    }
+
+    .btn-sub-set:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* === Check-in Section === */
+    .check-in-section {
+      margin-top: 36px;
+      background: linear-gradient(168deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      padding: 28px 24px;
+      border-radius: var(--radius-xl);
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .check-in-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 30%;
+      right: 30%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.2), transparent);
+    }
+
+    .log-input {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      transition: all var(--transition-normal);
+    }
+
+    .log-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .log-input:focus {
+      outline: none;
+      border-color: var(--primary-deep);
+      box-shadow: 0 0 0 3px var(--primary-glow), inset 0 0 12px -4px var(--primary-glow);
+    }
+
+    .btn-check-in {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all var(--transition-normal);
+      box-shadow: 0 4px 20px var(--success-glow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-check-in::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn-check-in:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-check-in:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--success-glow);
+    }
+
+    .btn-check-in:active {
+      transform: scale(0.97);
+    }
+
+    .btn-check-in:disabled {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: not-allowed;
+      box-shadow: none;
+      border: 1px solid var(--border-subtle);
+      transform: none;
+    }
+
+    .btn-check-in:disabled::before {
+      display: none;
+    }
+
+    .history-note {
+      font-size: 0.78rem;
+      color: var(--primary);
+      background: rgba(129, 140, 248, 0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    /* === Warning Box === */
+    .warning-box {
+      background: linear-gradient(135deg, var(--danger-soft), rgba(251, 113, 133, 0.03));
+      border: 1px solid rgba(251, 113, 133, 0.15);
+      color: var(--danger);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      display: none;
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .warning-box::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--danger);
+      border-radius: 3px 0 0 3px;
+    }
+
+    .warning-box strong {
+      font-weight: 700;
+    }
+
+    /* === HIIT Timer === */
+    .hiit-section {
+      display: none;
+      text-align: center;
+      background: linear-gradient(168deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      padding: 36px 24px;
+      border-radius: var(--radius-xl);
+      margin-top: 24px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hiit-section h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .timer-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 3px solid var(--border-subtle);
+      margin: 24px auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      letter-spacing: -0.03em;
+    }
+
+    .timer-circle::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: all 0.5s ease;
+    }
+
+    .timer-circle::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      transition: all 0.5s ease;
+    }
+
+    .timer-circle.work {
+      border-color: var(--danger);
+      color: var(--danger);
+      box-shadow: 0 0 60px var(--danger-glow), inset 0 0 30px rgba(251, 113, 133, 0.05);
+    }
+
+    .timer-circle.work::before {
+      border-color: rgba(251, 113, 133, 0.25);
+      animation: pulse-ring 2s ease-in-out infinite;
+    }
+
+    .timer-circle.work::after {
+      border-color: rgba(251, 113, 133, 0.1);
+      animation: pulse-ring 2s ease-in-out infinite 0.5s;
+    }
+
+    .timer-circle.rest {
+      border-color: var(--success);
+      color: var(--success);
+      box-shadow: 0 0 60px var(--success-glow), inset 0 0 30px rgba(110, 231, 183, 0.05);
+    }
+
+    .timer-circle.rest::before {
+      border-color: rgba(110, 231, 183, 0.2);
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: all var(--transition-normal);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-start:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--success-glow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-stop {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: all var(--transition-normal);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-stop:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--danger-glow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-start:active,
+    .btn-stop:active {
+      transform: scale(0.95);
+    }
+
+    /* === Animations === */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+        filter: blur(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 0.1;
+      }
+    }
+
+    @keyframes gradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes ambientDrift1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(5%, 8%) scale(1.05);
+      }
+
+      66% {
+        transform: translate(-3%, 4%) scale(0.97);
+      }
+    }
+
+    @keyframes ambientDrift2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(-6%, -5%) scale(1.03);
+      }
+
+      66% {
+        transform: translate(4%, -8%) scale(0.98);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-title">每日体重记录</div>
+      <div class="weight-input-group">
+        <input type="number" id="dailyWeightInput" class="weight-input" placeholder="输入今日体重(kg)" step="0.1">
+        <button class="btn-weight" onclick="saveDailyWeight()">打卡</button>
+      </div>
+      <div class="weight-log-list" id="weightListArea"></div>
+
+      <hr class="sidebar-divider">
+
+      <div class="sidebar-title">训练打卡记录</div>
+      <div class="checkin-log-list" id="sidebarHistoryArea"></div>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1>智能训练助手</h1>
+        <div class="profile-badge">179cm / 142斤 · 自动记录 · 智能跳转</div>
+      </header>
+
+      <div class="nav-tabs" id="weekNav"></div>
+
+      <div id="chairWarning" class="warning-box">
+        <strong>安全警告：</strong> 椅子不稳，请务必<strong>靠墙放置</strong>，切勿将全身重量悬空。
+      </div>
+
+      <div id="contentArea"></div>
+
+      <div id="hiitTimer" class="hiit-section">
+        <h2>HIIT 计时器</h2>
+        <div style="font-size: 0.95rem; margin-bottom: 20px; font-weight: 600; color: var(--text-secondary);"
+          id="timerStatus">准备就绪</div>
+        <div class="timer-circle" id="timerDisplay">00</div>
+        <p style="color: var(--text-muted); margin-bottom: 28px; font-size: 0.82rem; letter-spacing: 0.01em;">30秒 运动 /
+          10秒 休息 × 8组</p>
+        <div class="timer-controls">
+          <button class="btn-start" onclick="startTimer()">开始</button>
+          <button class="btn-stop" onclick="stopTimer()">停止</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 训练数据
+    const workouts = {
+      'Mon': {
+        title: '周一：胸部 + 三头肌 (地板流)',
+        exercises: [
+          { name: '哑铃地板卧推', set: '4组 x 12次', note: '大臂触地即起' },
+          { name: '下斜俯卧撑', set: '3组 x 力竭', note: '脚放稳固椅上，针对上胸', warning: true },
+          { name: '哑铃地板飞鸟', set: '4组 x 15次', note: '地板限制下落幅度，安全' },
+          { name: '钻石俯卧撑', set: '3组 x 10次', note: '手做心形，针对中缝' },
+          { name: '站姿哑铃臂屈伸', set: '3组 x 12次', note: '大臂夹紧头部' }
+        ]
+      },
+      'Tue': {
+        title: '周二：肩部 + 腹肌 (站姿)',
+        exercises: [
+          { name: '哑铃站姿推举', set: '4组 x 12次', note: '核心收紧' },
+          { name: '哑铃侧平举', set: '5组 x 15次', note: '像倒水一样' },
+          { name: '哑铃俯身飞鸟', set: '4组 x 15次', note: '针对后肩，改善体态' },
+          { name: '死虫式', set: '3组 x 20次', note: '躺地，改善骨盆前倾' },
+          { name: '平板支撑', set: '3组 x 60秒', note: '身体呈直线' }
+        ]
+      },
+      'Wed': {
+        title: '周三：HIIT 有氧燃脂',
+        isHiit: true,
+        exercises: [
+          { name: '开合跳', set: '30秒', note: '保持节奏' },
+          { name: '波比跳', set: '30秒', note: '量力而行' },
+          { name: '登山跑', set: '30秒', note: '膝盖找胸口' },
+          { name: '深蹲跳', set: '30秒', note: '落地缓冲' }
+        ]
+      },
+      'Thu': {
+        title: '周四：背部 + 二头肌',
+        exercises: [
+          { name: '哑铃俯身划船', set: '4组 x 12次', note: '背部挺直，手肘后拉' },
+          { name: '单臂哑铃划船', set: '4组 x 10次', note: '扶稳椅子靠墙', warning: true },
+          { name: '直腿硬拉', set: '4组 x 12次', note: '屁股向后推，感受大腿后侧' },
+          { name: '哑铃耸肩', set: '3组 x 15次', note: '针对斜方肌' },
+          { name: '站姿锤式弯举', set: '4组 x 12次', note: '掌心相对' }
+        ]
+      },
+      'Fri': {
+        title: '周五：腿部 + 核心 (减脂日)',
+        exercises: [
+          { name: '哑铃酒杯深蹲', set: '5组 x 12次', note: '手托哑铃于胸前' },
+          { name: '后撤步箭步蹲', set: '3组 x 10次/侧', note: '向后撤步更护膝' },
+          { name: '单腿硬拉', set: '3组 x 10次', note: '练平衡和臀部' },
+          { name: '仰卧抬腿', set: '3组 x 15次', note: '针对下腹' },
+          { name: '真空腹训练', set: '4组 x 20秒', note: '吐气吸肚脐' }
+        ]
+      },
+      'Sat': {
+        title: '周六：手臂专项 (二三头交替轰炸)',
+        exercises: [
+          { name: '哑铃交替弯举', set: '4组 x 12次/侧', note: '掌心全程朝上，身体不要借力晃动，顶峰收缩1秒' },
+          { name: '地板哑铃碎颅式', set: '4组 x 12次', note: '仰卧地板，大臂垂直地面，哑铃下放至耳侧再推起，主攻三头整体围度' },
+          { name: '坐姿集中弯举', set: '3组 x 12次/侧', note: '坐姿，手肘抵住大腿内侧，完全孤立二头肌，打造肌峰' },
+          { name: '单臂俯身哑铃后踢', set: '3组 x 15次/侧', note: '大臂平行地面锁死，只伸展小臂，彻底榨干三头肌' },
+          { name: '佐特曼弯举', set: '3组 x 12次', note: '正握(掌心朝上)弯举，在顶部翻腕，反握(掌心朝下)慢速下放，强化前臂' }
+        ]
+      },
+      'Sun': {
+        title: '周日：彻底休息',
+        exercises: [
+          { name: '散步放松', set: '随意', note: '不要剧烈运动' }
+        ]
+      }
+    };
+
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const dayLabels = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+    let currentDay = 'Mon';
+
+    // HIIT 变量
+    let timerInterval;
+    let isWorking = true;
+    let timeLeft = 0;
+    let round = 1;
+
+    // 当前页面的组数记录状态
+    let currentSetsData = {};
+
+    // --- 初始化 ---
+    function init() {
+      const jsDay = new Date().getDay();
+      const dayMap = { 0: 'Sun', 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat' };
+      currentDay = dayMap[jsDay];
+
+      const nav = document.getElementById('weekNav');
+      nav.innerHTML = '';
+      days.forEach((day, index) => {
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${day === currentDay ? 'active' : ''}`;
+        btn.innerText = dayLabels[index];
+        btn.onclick = () => loadDay(day);
+        nav.appendChild(btn);
+      });
+
+      renderWeightLogs();
+      renderSidebarHistory();
+      loadDay(currentDay);
+    }
+
+    // --- 侧边栏：体重追踪系统 ---
+    function saveDailyWeight() {
+      const inputEl = document.getElementById('dailyWeightInput');
+      const val = parseFloat(inputEl.value);
+      if (!val || isNaN(val)) return;
+
+      const dateStr = new Date().toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' });
+      let logs = JSON.parse(localStorage.getItem('weight_history') || '[]');
+
+      const todayIndex = logs.findIndex(l => l.date === dateStr);
+      if (todayIndex !== -1) {
+        logs[todayIndex].val = val;
+      } else {
+        logs.unshift({ date: dateStr, val: val });
+      }
+
+      localStorage.setItem('weight_history', JSON.stringify(logs));
+      inputEl.value = '';
+      renderWeightLogs();
+    }
+
+    function renderWeightLogs() {
+      const listEl = document.getElementById('weightListArea');
+      let logs = JSON.parse(localStorage.getItem('weight_history') || '[]');
+
+      listEl.innerHTML = '';
+
+      if (logs.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:0.82rem;padding:24px 0;">目前还没有体重记录</div>';
+        return;
+      }
+
+      logs.forEach((log, index) => {
+        let diffHtml = '<span class="weight-diff diff-flat">-</span>';
+        if (index < logs.length - 1) {
+          const prevVal = logs[index + 1].val;
+          const diff = (log.val - prevVal).toFixed(1);
+          if (diff > 0) diffHtml = `<span class="weight-diff diff-up">+${diff}</span>`;
+          else if (diff < 0) diffHtml = `<span class="weight-diff diff-down">${diff}</span>`;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'sidebar-list-item';
+        item.innerHTML = `
+                    <div class="weight-date">${log.date}</div>
+                    <div class="weight-val-box">
+                        ${log.val} kg
+                        ${diffHtml}
+                    </div>
+                    <button class="btn-del-weight" onclick="deleteWeight(${index})" title="删除此条">&times;</button>
+                `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function deleteWeight(index) {
+      let logs = JSON.parse(localStorage.getItem('weight_history') || '[]');
+      logs.splice(index, 1);
+      localStorage.setItem('weight_history', JSON.stringify(logs));
+      renderWeightLogs();
+    }
+
+    // --- 侧边栏：训练打卡历史记录 ---
+    function renderSidebarHistory() {
+      const listEl = document.getElementById('sidebarHistoryArea');
+      let logs = JSON.parse(localStorage.getItem('fit_logs') || '[]');
+      listEl.innerHTML = '';
+
+      if (logs.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:0.82rem;padding:24px 0;">暂无训练打卡记录</div>';
+        return;
+      }
+
+      logs.slice().reverse().forEach((log, index) => {
+        const originalIndex = logs.length - 1 - index;
+        const item = document.createElement('div');
+        item.className = 'sidebar-list-item sidebar-list-item-col';
+
+        item.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                        <div class="weight-date">${log.date}</div>
+                        <button class="btn-del-weight" onclick="deleteLog(${originalIndex})" title="删除此条">&times;</button>
+                    </div>
+                    <div style="font-size:0.85rem; font-weight:700; color:var(--text-primary);">${log.title}</div>
+                    ${log.note ? `<div class="history-note" style="margin-top:2px;">${log.note}</div>` : ''}
+                `;
+        listEl.appendChild(item);
+      });
+    }
+
+    // --- 同行组数打卡逻辑 (新增双按钮支持) ---
+    function addSet(exerciseIndex, maxSets) {
+      if (!currentSetsData[exerciseIndex]) currentSetsData[exerciseIndex] = 0;
+      if (currentSetsData[exerciseIndex] < maxSets) {
+        currentSetsData[exerciseIndex]++;
+        updateSetDisplay(exerciseIndex, maxSets);
+      }
+    }
+
+    function subSet(exerciseIndex, maxSets) {
+      if (!currentSetsData[exerciseIndex]) currentSetsData[exerciseIndex] = 0;
+      if (currentSetsData[exerciseIndex] > 0) {
+        currentSetsData[exerciseIndex]--;
+        updateSetDisplay(exerciseIndex, maxSets);
+      }
+    }
+
+    function updateSetDisplay(exerciseIndex, maxSets) {
+      const countSpan = document.getElementById(`set-count-${exerciseIndex}`);
+      const addBtn = document.getElementById(`btn-add-${exerciseIndex}`);
+      const subBtn = document.getElementById(`btn-sub-${exerciseIndex}`);
+
+      let current = currentSetsData[exerciseIndex];
+      countSpan.innerText = `${current} / ${maxSets}`;
+
+      if (current >= maxSets) {
+        countSpan.classList.add('done');
+        addBtn.disabled = true;
+        addBtn.innerHTML = '✔';
+        addBtn.style.fontSize = '0.85rem';
+      } else {
+        countSpan.classList.remove('done');
+        addBtn.disabled = false;
+        addBtn.innerHTML = '+';
+        addBtn.style.fontSize = '1rem';
+      }
+
+      subBtn.disabled = (current === 0);
+    }
+
+    // --- 主区：加载某天计划 ---
+    function loadDay(day) {
+      currentDay = day;
+      updateTabStyles(day);
+      currentSetsData = {};
+
+      const data = workouts[day];
+      const container = document.getElementById('contentArea');
+      const hiitTimer = document.getElementById('hiitTimer');
+      const warningBox = document.getElementById('chairWarning');
+
+      container.innerHTML = '';
+      warningBox.style.display = 'none';
+      hiitTimer.style.display = data.isHiit ? 'block' : 'none';
+      stopTimer();
+
+      let delay = 0;
+      data.exercises.forEach((ex, index) => {
+        if (ex.warning) warningBox.style.display = 'block';
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        card.style.animationDelay = `${delay}s`;
+
+        const queryStr = encodeURIComponent(ex.name + " 动作标准");
+        const biliUrl = `https://www.bilibili.com/search?keyword=${queryStr}`;
+        const douyinUrl = `https://www.douyin.com/search/${queryStr}`;
+
+        let maxSets = 0;
+        let noteHtml = `<div class="note-container"><div class="note-text">${ex.note}</div></div>`;
+
+        const setMatch = ex.set.match(/(\d+)组/);
+        if (setMatch && !data.isHiit) {
+          maxSets = parseInt(setMatch[1]);
+          noteHtml = `
+                    <div class="note-container">
+                        <div class="note-text">${ex.note}</div>
+                        <div class="set-tracker-inline">
+                            <button class="btn-sub-set" id="btn-sub-${index}" onclick="subSet(${index}, ${maxSets})" disabled>-</button>
+                            <span class="set-count" id="set-count-${index}">0 / ${maxSets}</span>
+                            <button class="btn-add-set" id="btn-add-${index}" onclick="addSet(${index}, ${maxSets})">+</button>
+                        </div>
+                    </div>
+                    `;
+        }
+
+        card.innerHTML = `
+                <div class="card-header">
+                    <span class="exercise-name">${ex.name}
+                        <span class="demo-links">
+                            <a href="${biliUrl}" target="_blank" class="demo-link bilibili">B站</a>
+                            <a href="${douyinUrl}" target="_blank" class="demo-link douyin">抖音</a>
+                        </span>
+                    </span>
+                    <span class="sets-reps">${ex.set}</span>
+                </div>
+                ${noteHtml}
+                `;
+        container.appendChild(card);
+        delay += 0.08;
+      });
+
+      // 底部整体打卡模块
+      const todayStr = new Date().toLocaleDateString();
+      const logs = JSON.parse(localStorage.getItem('fit_logs') || '[]');
+      const isDone = logs.some(log => log.date === todayStr && log.title === data.title);
+
+      const checkInDiv = document.createElement('div');
+      checkInDiv.className = 'check-in-section';
+      checkInDiv.style.animation = `slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s forwards`;
+      checkInDiv.innerHTML = `
+                <input type="text" id="logNote" class="log-input" placeholder="选填备注：如 状态不错 / 哑铃改用15kg" ${isDone ? 'disabled' : ''}>
+                <button class="btn-check-in" onclick="saveLog('${data.title}')" ${isDone ? 'disabled' : ''}>
+                    ${isDone ? '今日已打卡' : '完成今日打卡'}
+                </button>
+            `;
+      container.appendChild(checkInDiv);
+    }
+
+    // --- 整体打卡逻辑 ---
+    function saveLog(title) {
+      const note = document.getElementById('logNote').value;
+      const todayStr = new Date().toLocaleDateString();
+      const newLog = { date: todayStr, title: title, note: note, timestamp: new Date().getTime() };
+
+      const logs = JSON.parse(localStorage.getItem('fit_logs') || '[]');
+      logs.push(newLog);
+      localStorage.setItem('fit_logs', JSON.stringify(logs));
+
+      renderSidebarHistory();
+      loadDay(currentDay);
+    }
+
+    function deleteLog(originalIndex) {
+      if (!confirm('确定删除这条训练记录吗？')) return;
+      const logs = JSON.parse(localStorage.getItem('fit_logs') || '[]');
+      logs.splice(originalIndex, 1);
+      localStorage.setItem('fit_logs', JSON.stringify(logs));
+
+      renderSidebarHistory();
+      loadDay(currentDay);
+    }
+
+    function updateTabStyles(activeName) {
+      const nav = document.getElementById('weekNav');
+      Array.from(nav.children).forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.innerText.includes(dayLabels[days.indexOf(activeName)])) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    // --- HIIT 计时器逻辑 ---
+    function startTimer() {
+      if (timerInterval) return;
+      isWorking = true; timeLeft = 30; round = 1;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft < 0) {
+          if (isWorking) {
+            isWorking = false; timeLeft = 10;
+          } else {
+            isWorking = true; timeLeft = 30; round++;
+            if (round > 8) { stopTimer(); alert("HIIT 完成！"); return; }
+          }
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval); timerInterval = null;
+      document.getElementById('timerStatus').innerText = "准备就绪";
+      document.getElementById('timerDisplay').innerText = "00";
+      document.getElementById('timerDisplay').className = "timer-circle";
+    }
+
+    function updateTimerDisplay() {
+      const statusEl = document.getElementById('timerStatus');
+      const displayEl = document.getElementById('timerDisplay');
+      if (isWorking) {
+        statusEl.innerText = `运动 (${round}/8)`;
+        displayEl.className = "timer-circle work";
+      } else {
+        statusEl.innerText = `休息中`;
+        displayEl.className = "timer-circle rest";
+      }
+      displayEl.innerText = timeLeft < 10 ? `0${timeLeft}` : timeLeft;
+    }
+
+    // 启动
+    init();
+  </script>
+</body>
+
+</html>
